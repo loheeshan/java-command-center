@@ -3,8 +3,8 @@
  * no matter which time zone the browser is in. Display always uses Asia/Colombo.
  */
 export const TIME_ZONE = "Asia/Colombo";
-export const EXAM_START = new Date("2026-11-20T13:30:00+05:30");
-export const PREP_START = new Date("2026-11-17T19:00:00+05:30");
+export const EXAM_START = new Date("2026-12-04T13:30:00+05:30");
+export const PREP_START = new Date("2026-12-03T18:00:00+05:30");
 export const EXAM_DURATION_MIN = 100;
 export const EXAM_SUBMIT_WINDOW_MIN = 10;
 

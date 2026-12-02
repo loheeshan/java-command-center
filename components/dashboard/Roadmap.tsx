@@ -10,10 +10,8 @@ import { progress, useHydrated, useProgress } from "@/lib/progress/store";
 import { Badge, Button, Card, cn, Notice } from "@/components/ui/primitives";
 
 const DAYS: { key: StudyBlock["day"]; label: string }[] = [
-  { key: "Tue", label: "Tuesday 17 November" },
-  { key: "Wed", label: "Wednesday 18 November" },
-  { key: "Thu", label: "Thursday 19 November" },
-  { key: "Fri", label: "Friday 20 November — exam day" },
+  { key: "Thu", label: "Thursday 3 December — from 18:00" },
+  { key: "Fri", label: "Friday 4 December — exam day (Session 1, 13:30)" },
 ];
 
 const TONE = { upcoming: "neutral", current: "accent", done: "ok", missed: "bad", skipped: "warn", unavailable: "neutral" } as const;
@@ -44,7 +42,7 @@ export function Roadmap() {
           <div className="flex flex-wrap gap-1.5">
             {catchUp.map((id) => <Link key={id} href={`/learn/${id}`} className="rounded-md border border-warn/40 px-2 py-1 text-xs text-ink hover:bg-warn-soft">{LESSON_MAP[id].title}</Link>)}
           </div>
-          <p className="mt-2 text-xs text-ink-3">Fit these into Thursday&apos;s “Analyse mistakes” and “Targeted repeat practice” blocks if you run short of time.</p>
+          <p className="mt-2 text-xs text-ink-3">Fit these into Friday&apos;s mock-lab blocks, or the 11:30 review slot, if you run short of time.</p>
         </Card>
       )}
 

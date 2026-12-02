@@ -1,6 +1,6 @@
 # Java Command Center — From Zero to Exam Ready
 
-An interactive Java, OOP & Spring Boot preparation app for **5COSC019W** (Lab-Based Practical, Fri 20 Nov 2026, 13:30 Asia/Colombo). Real Java runs on JDK 25 through a separate local runner; the mock exam is graded by real JUnit tests against your Spring Boot project.
+An interactive Java, OOP & Spring Boot preparation app for **5COSC019W** (Lab-Based Practical, Fri 4 Dec 2026, 13:30 Asia/Colombo — Session 1, rescheduled). Real Java runs on JDK 25 through a separate local runner; the mock exam is graded by real JUnit tests against your Spring Boot project.
 
 ## Run it
 

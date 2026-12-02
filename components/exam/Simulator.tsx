@@ -103,7 +103,7 @@ export function Simulator({ starters, initialProject }: { starters: Record<Proje
           </Card>
           <Card className="p-5">
             <h2 className="mb-2 font-semibold text-ink">Previous attempts</h2>
-            {sims.length === 0 ? <p className="text-sm text-ink-3">None yet. The study plan schedules this for Thursday 15:00–16:40.</p> : (
+            {sims.length === 0 ? <p className="text-sm text-ink-3">None yet. The study plan schedules this for Friday 10:00–11:30 (after the Ticketing mock).</p> : (
               <table className="w-full text-sm">
                 <thead className="text-xs text-ink-3"><tr><th className="text-left font-medium">When</th><th className="text-left font-medium">Paper</th><th className="text-right font-medium">A /80</th><th className="text-right font-medium">B /20</th><th className="text-right font-medium">Total</th><th className="text-right font-medium">Time</th></tr></thead>
                 <tbody>

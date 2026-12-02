@@ -118,7 +118,7 @@ public class Main {
     ],
     what: "A concrete minute-by-minute plan and checklist for the practical, taken from the university's own briefing.",
     why: "Section B only runs if your ZIP starts. A single compile error anywhere, or a ZIP of the wrong folder, costs 20 marks regardless of how good your code is.",
-    when: "Rehearse it in the Exam Simulator on Thursday afternoon.",
+    when: "Rehearse it in the Friday-morning mock lab, before the 13:30 practical.",
     analogy: "A pilot's checklist: experienced pilots still use it, because under time pressure memory fails and checklists do not.",
     compare: {
       lang: "Your usual workflow",

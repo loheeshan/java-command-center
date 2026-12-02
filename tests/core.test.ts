@@ -102,12 +102,12 @@ describe("quiz engine", () => {
 });
 
 describe("exam clock (Asia/Colombo)", () => {
-  it("exam starts 08:00 UTC on 20 Nov 2026", () => {
-    expect(EXAM_START.toISOString()).toBe("2026-11-20T08:00:00.000Z");
+  it("exam starts 08:00 UTC on 4 Dec 2026", () => {
+    expect(EXAM_START.toISOString()).toBe("2026-12-04T08:00:00.000Z");
     expect(formatColombo(EXAM_START, { hour: "2-digit", minute: "2-digit", hour12: false })).toBe("13:30");
   });
-  it("countdown from Monday 16 Nov 18:00 Colombo", () => {
-    const c = countdown(EXAM_START, new Date("2026-11-16T18:00:00+05:30"));
+  it("countdown from Monday 30 Nov 18:00 Colombo", () => {
+    const c = countdown(EXAM_START, new Date("2026-11-30T18:00:00+05:30"));
     expect([c.days, c.hours, c.minutes, c.seconds, c.past]).toEqual([3, 19, 30, 0, false]);
   });
   it("Colombo day key differs from UTC near midnight", () => {

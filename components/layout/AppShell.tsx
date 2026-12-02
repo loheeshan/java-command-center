@@ -39,7 +39,7 @@ function MiniCountdown() {
   const c = countdown(EXAM_START, new Date(now));
   if (c.past) return <span className="font-mono text-xs text-ink-2">exam started</span>;
   return (
-    <span className="font-mono text-xs tabular-nums text-ink" title="Lab-Based Practical: Fri 20 Nov 2026, 13:30 Asia/Colombo">
+    <span className="font-mono text-xs tabular-nums text-ink" title="Lab-Based Practical: Fri 4 Dec 2026, 13:30 (Session 1) Asia/Colombo">
       {c.days}d {String(c.hours).padStart(2, "0")}:{String(c.minutes).padStart(2, "0")}:{String(c.seconds).padStart(2, "0")}
     </span>
   );
@@ -96,7 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Link>
         <div className="flex-1 overflow-y-auto pb-4">{nav}</div>
         <div className="border-t border-line px-4 py-3 text-[11px] text-ink-3">
-          <p className="flex items-center gap-1.5"><GraduationCap size={12} /> LBP · Fri 20 Nov, 13:30</p>
+          <p className="flex items-center gap-1.5"><GraduationCap size={12} /> LBP · Fri 4 Dec, 13:30</p>
         </div>
       </aside>
 

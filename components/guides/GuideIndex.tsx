@@ -63,7 +63,7 @@ export function GuideIndex() {
       <section className="space-y-3">
         <div>
           <h2 className="text-lg font-semibold text-ink">Part 2 — OOP &amp; Spring Boot (your 5COSC019W lectures — this is the exam)</h2>
-          <p className="text-sm text-ink-2">The Lab-Based Practical on Fri 20 Nov tests these. Lectures 4–6 are the most important (Tasks 1–5).</p>
+          <p className="text-sm text-ink-2">The Lab-Based Practical on Fri 4 Dec tests these. Lectures 4–6 are the most important (Tasks 1–5).</p>
         </div>
         {list(OOP_GUIDES, SD2_GUIDES.length)}
       </section>

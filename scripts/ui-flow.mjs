@@ -33,8 +33,8 @@ await step("1. dashboard shows the start→finish path with a Start button", asy
   await shot("flow-1-dashboard.png");
 });
 
-await step("2. countdown targets Fri 20 Nov 13:30 Asia/Colombo", async () => {
-  await page.getByText(/Friday, 20 November 2026, 13:30/).waitFor();
+await step("2. countdown targets Fri 4 Dec 13:30 Asia/Colombo", async () => {
+  await page.getByText(/Friday, 4 December 2026, 13:30/).waitFor();
 });
 
 await step("3. Start here opens the SD2 Lecture 1 guide; a guide example runs on the JDK", async () => {

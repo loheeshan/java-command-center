@@ -138,7 +138,7 @@ export function Journey() {
         })}
         <li className="flex items-center gap-3 pl-0.5">
           <Trophy size={18} className={st.finished ? "text-ok" : "text-ink-3"} />
-          <span className="text-sm text-ink-2">Finish: Lab-Based Practical — Fri 20 Nov, 13:30</span>
+          <span className="text-sm text-ink-2">Finish: Lab-Based Practical — Fri 4 Dec, 13:30</span>
         </li>
       </ol>
       <div className="border-t border-line px-5 py-2">
