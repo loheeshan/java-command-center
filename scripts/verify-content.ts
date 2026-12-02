@@ -63,7 +63,7 @@ async function main() {
   }
 
   // lecture guides: every runnable step + every internal link
-  const routes = new Set(["/", "/roadmap", "/learn", "/oop-lab", "/algorithms", "/spring-boot", "/playground", "/exam", "/exam/tickets", "/exam/simulator", "/coverage", "/quizzes", "/revision", "/progress", "/resources", "/lectures"]);
+  const routes = new Set(["/", "/roadmap", "/learn", "/oop-lab", "/algorithms", "/spring-boot", "/playground", "/exam", "/exam/tickets", "/exam/scheduler", "/exam/simulator", "/coverage", "/quizzes", "/revision", "/progress", "/resources", "/lectures"]);
   for (const g of GUIDES) {
     for (const n of g.next) {
       const path = n.href.split("#")[0];

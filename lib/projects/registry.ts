@@ -1,14 +1,15 @@
 import { DISPATCH_RUBRIC, reviewDispatchCode, type CodeFlag, type RubricTask } from "@/lib/assessment/dispatch-rubric";
 import { TICKETS_RUBRIC, reviewTicketCode } from "@/lib/assessment/tickets-rubric";
-import { DISPATCH_BASE, PAPER_TASKS, TICKETS_BASE, TICKET_TASKS, type PaperTask } from "@/content/exam-paper";
+import { SCHEDULER_RUBRIC, reviewSchedulerCode } from "@/lib/assessment/scheduler-rubric";
+import { DISPATCH_BASE, PAPER_TASKS, SCHEDULER_BASE, SCHEDULER_TASKS, TICKETS_BASE, TICKET_TASKS, type PaperTask } from "@/content/exam-paper";
 
-export type ProjectId = "dispatch" | "tickets";
+export type ProjectId = "dispatch" | "tickets" | "scheduler";
 
 export interface ProjectConfig {
   id: ProjectId;
   title: string;
   short: string;
-  origin: "university" | "original";
+  origin: "university" | "original" | "upload";
   description: string;
   base: string;
   packageName: string;
@@ -52,10 +53,25 @@ export const PROJECTS: Record<ProjectId, ProjectConfig> = {
     testCount: 24,
     href: "/exam/tickets",
   },
+  scheduler: {
+    id: "scheduler",
+    title: "Multi-Resource Workload Scheduling API",
+    short: "Scheduler (your upload)",
+    origin: "upload",
+    description: "Built from your uploaded scheduler-practice-solution.zip: an abstract Workload with two subclasses, overflow-safe urgency, Comparator ranking, a tick-by-tick CPU/memory planner, an idempotent commit with 409, and a 400/404/409 handler.",
+    base: SCHEDULER_BASE,
+    packageName: "edu.practice.scheduler",
+    defaultFile: SCHEDULER_BASE + "model/BatchWorkload.java",
+    tasks: SCHEDULER_TASKS,
+    rubric: SCHEDULER_RUBRIC,
+    review: reviewSchedulerCode,
+    testCount: 30,
+    href: "/exam/scheduler",
+  },
 };
 
-export const PROJECT_LIST: ProjectConfig[] = [PROJECTS.tickets, PROJECTS.dispatch];
+export const PROJECT_LIST: ProjectConfig[] = [PROJECTS.tickets, PROJECTS.dispatch, PROJECTS.scheduler];
 
 export function isProjectId(x: unknown): x is ProjectId {
-  return x === "dispatch" || x === "tickets";
+  return x === "dispatch" || x === "tickets" || x === "scheduler";
 }

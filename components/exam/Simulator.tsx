@@ -76,11 +76,11 @@ export function Simulator({ starters, initialProject }: { starters: Record<Proje
     return (
       <>
         <PageHeader eyebrow="Module 09 · Full exam simulator" title="100-minute timed practice" />
-        <Notice tone="warn" className="mb-4" title="Practice simulation — not a prediction of the actual examination.">Choose a paper below. The Ticketing paper follows the shape Lecture 6 describes for the real exam; Dispatch is the university&apos;s own mock.</Notice>
-        <div className="mb-4 grid gap-3 md:grid-cols-2">
+        <Notice tone="warn" className="mb-4" title="Practice simulation — not a prediction of the actual examination.">Choose a paper below. The Ticketing paper follows the shape Lecture 6 describes for the real exam; Dispatch is the university&apos;s own mock; Scheduler is built from your uploaded practice solution.</Notice>
+        <div className="mb-4 grid gap-3 md:grid-cols-3">
           {PROJECT_LIST.map((pr) => (
             <button key={pr.id} onClick={() => setChoice(pr.id)} className={cn("rounded-xl border p-4 text-left", choice === pr.id ? "border-accent bg-accent-soft/40" : "border-line bg-surface hover:border-line-strong")}>
-              <p className="font-medium text-ink">{pr.title} <Badge tone={pr.origin === "university" ? "accent" : "violet"}>{pr.origin === "university" ? "university mock" : "real-paper shape"}</Badge></p>
+              <p className="font-medium text-ink">{pr.title} <Badge tone={pr.origin === "university" ? "accent" : pr.origin === "upload" ? "ok" : "violet"}>{pr.origin === "university" ? "university mock" : pr.origin === "upload" ? "your upload" : "real-paper shape"}</Badge></p>
               <p className="mt-1 text-xs text-ink-2">{pr.description}</p>
               <p className="mt-1 font-mono text-[11px] text-ink-3">{pr.tasks.filter((t) => t.id !== "sectionB").map((t) => t.marks).join(" + ")} + 20 (Section B) · {pr.testCount} tests</p>
             </button>

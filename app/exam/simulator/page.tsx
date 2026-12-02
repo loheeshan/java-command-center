@@ -9,7 +9,7 @@ export default async function SimulatorPage({ searchParams }: { searchParams: Pr
   const { project } = await searchParams;
   return (
     <Suspense>
-      <Simulator starters={{ dispatch: starterFiles("dispatch"), tickets: starterFiles("tickets") }} initialProject={project} />
+      <Simulator starters={{ dispatch: starterFiles("dispatch"), tickets: starterFiles("tickets"), scheduler: starterFiles("scheduler") }} initialProject={project} />
     </Suspense>
   );
 }

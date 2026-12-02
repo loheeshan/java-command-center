@@ -33,6 +33,7 @@ The runner's default **local mode is not a sandbox**: code runs as a normal JDK 
 - `materials/OOP-26/` and `materials/SD2/` — your original materials extracted unchanged (kept out of git).
 - `java-grader/dispatch/` — university starter (pristine), worked solution, 33 grader tests.
 - `java-grader/tickets/` — original real-paper-shape practice project, reference, 24 grader tests.
+- `java-grader/scheduler/` — built from the uploaded `scheduler-practice-solution.zip` (ported to Java 25 / Spring Boot 4.1.1): TODO starter, the uploaded solution as reference, 30 grader tests.
 - New to Java? Open **Lecture Guides** (`/lectures`): Part 1 = your SD2 Java-basics lectures, Part 2 = your 5COSC019W OOP lectures; one plain-language guide per lecture, no videos needed.
 - Start at the dashboard: the **start → finish path** tells you what to do next; `/coverage` shows what the exam needs and what is covered.
 

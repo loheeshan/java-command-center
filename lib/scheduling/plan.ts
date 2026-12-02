@@ -36,7 +36,7 @@ export const STUDY_PLAN: StudyBlock[] = [
   { id: "fri-2", day: "Fri", start: T(FRI, "07:45"), end: T(FRI, "08:15"), title: "Read a starter project + UML (the 10-minute routine)", kind: "study", lessonIds: ["starter-project-tour", "uml-class-diagrams"], href: "/spring-boot#explorer" },
   { id: "fri-3", day: "Fri", start: T(FRI, "08:15"), end: T(FRI, "09:45"), title: "Guided mock: Ticketing project (real-paper shape)", kind: "practice", lessonIds: [], href: "/exam/tickets" },
   { id: "fri-b2", day: "Fri", start: T(FRI, "09:45"), end: T(FRI, "10:00"), title: "Break", kind: "break", lessonIds: [] },
-  { id: "fri-4", day: "Fri", start: T(FRI, "10:00"), end: T(FRI, "11:30"), title: "Dispatch mock under exam timing (or the 100-minute simulator if Ticketing went well)", kind: "exam", lessonIds: [], href: "/exam" },
+  { id: "fri-4", day: "Fri", start: T(FRI, "10:00"), end: T(FRI, "11:30"), title: "Dispatch mock under exam timing (or the 100-minute simulator; Scheduler, from your upload, if you want a harder paper)", kind: "exam", lessonIds: [], href: "/exam" },
   { id: "fri-5", day: "Fri", start: T(FRI, "11:30"), end: T(FRI, "12:00"), title: "Exam-day workflow + review wrong answers", kind: "quiz", lessonIds: ["exam-strategy"], href: "/quizzes?mode=review" },
   { id: "fri-6", day: "Fri", start: T(FRI, "12:00"), end: T(FRI, "13:30"), title: "Stop heavy learning — eat, travel, logistics", kind: "logistics", lessonIds: [] },
   { id: "fri-exam", day: "Fri", start: T(FRI, "13:30"), end: T(FRI, "15:10"), title: "Lab-Based Practical (Session 1)", kind: "logistics", lessonIds: [] },

@@ -41,6 +41,13 @@ const CASES: Case[] = [
     bug: { file: "src/main/java/edu/practice/tickets/controller/TicketController.java", from: "@ResponseStatus(HttpStatus.CREATED)", to: "", mayFail: /t4_post|b5/ },
     syntax: { file: "src/main/java/edu/practice/tickets/service/TicketService.java", from: "return repository.findAll();", to: "return repository.findAll()" },
   },
+  {
+    projectId: "scheduler",
+    expectedTests: 30,
+    // classic mistake: forgetting .reversed() → least urgent first
+    bug: { file: "src/main/java/edu/practice/scheduler/service/SchedulerService.java", from: ".reversed()", to: "", mayFail: /t2_ranked|t3_|t4_commit|t4_identical|t4_reservations|b3|b4|b5/ },
+    syntax: { file: "src/main/java/edu/practice/scheduler/service/SchedulerService.java", from: "return repo.all();", to: "return repo.all()" },
+  },
 ];
 
 async function main() {

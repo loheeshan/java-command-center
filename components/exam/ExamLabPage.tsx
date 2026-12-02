@@ -21,7 +21,7 @@ export function ExamLabPage({ projectId, task }: { projectId: ProjectId; task?: 
       <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Practice project">
         {PROJECT_LIST.map((p) => (
           <Link key={p.id} href={p.href} role="tab" aria-selected={p.id === project.id} className={cn("rounded-lg border px-3 py-2 text-sm", p.id === project.id ? "border-accent bg-accent-soft text-accent" : "border-line text-ink-2 hover:border-line-strong")}>
-            {p.short} <Badge tone={p.origin === "university" ? "accent" : "violet"} className="ml-1">{p.origin === "university" ? "university files" : "original"}</Badge>
+            {p.short} <Badge tone={p.origin === "university" ? "accent" : p.origin === "upload" ? "ok" : "violet"} className="ml-1">{p.origin === "university" ? "university files" : p.origin === "upload" ? "your upload" : "original"}</Badge>
           </Link>
         ))}
       </div>
@@ -29,6 +29,8 @@ export function ExamLabPage({ projectId, task }: { projectId: ProjectId; task?: 
       <Notice tone="warn" className="mb-4" title="Practice simulation — not a prediction of the actual examination.">
         {project.origin === "university" ? (
           <>Based on <span className="font-mono">MODERATE_Mock_Practice_Paper.docx</span> and its supplied starter project.</>
+        ) : project.origin === "upload" ? (
+          <>Built from your uploaded <span className="font-mono">scheduler-practice-solution.zip</span>, ported from Java 17 / Spring Boot 3.3.5 to the exam&apos;s Java 25 / Spring Boot 4.1.1. Its question paper was not uploaded, so the task text comes from the solution&apos;s TASK comments and its marks (18/37/25/41) are scaled to 80 + 20 for Section B. The reference solution is your uploaded code.</>
         ) : (
           <>Written for this app in the task <em>shape</em> Lecture 6 describes for the real paper (complete a subclass → create a subclass → 404 → GET/POST 201 → 400). The domain is deliberately different: learn the shape, not the domain.</>
         )}

@@ -20,6 +20,7 @@ export type IdeMode = "lab" | "simulator";
 
 const shortPath = (base: string) => (p: string) => p.replace(base, "").replace("src/main/resources/", "resources/");
 const PACKAGES = ["model", "service", "exception", "controller", "repository"];
+const SCHEDULER_PACKAGES = ["model", "service", "error", "controller", "repo", "dto"];
 
 export function useWorkspace(key: string, starter: Record<string, string>) {
   const p = useProgress();
@@ -158,9 +159,9 @@ export function ExamIDE({
               <p className="px-1 pb-1 text-[11px] text-ink-3">New class</p>
               <div className="flex gap-1 px-1">
                 <select value={newPkg} onChange={(e) => setNewPkg(e.target.value)} aria-label="Package" className="rounded border border-line bg-surface-2 px-1 text-xs text-ink">
-                  {PACKAGES.map((x) => <option key={x}>{x}</option>)}
+                  {(project.id === "scheduler" ? SCHEDULER_PACKAGES : PACKAGES).map((x) => <option key={x}>{x}</option>)}
                 </select>
-                <input value={newName} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && createFile()} placeholder={project.id === "tickets" ? "VipTicket" : "AirMission"} aria-label="Class name" className="w-full min-w-0 rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-ink" />
+                <input value={newName} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && createFile()} placeholder={project.id === "tickets" ? "VipTicket" : project.id === "scheduler" ? "DeadlineWorkload" : "AirMission"} aria-label="Class name" className="w-full min-w-0 rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-ink" />
                 <button aria-label="Create file" onClick={createFile} className="rounded p-1 text-accent hover:bg-surface-3"><FilePlus2 size={14} /></button>
               </div>
             </div>

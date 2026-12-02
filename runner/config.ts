@@ -53,6 +53,7 @@ export const config = {
   projects: {
     dispatch: path.join(ROOT, "java-grader", "dispatch"),
     tickets: path.join(ROOT, "java-grader", "tickets"),
+    scheduler: path.join(ROOT, "java-grader", "scheduler"),
   } as Record<string, string>,
   limits: {
     compileTimeoutMs: 20_000,

@@ -28,7 +28,7 @@ COPY --chown=app:app . .
 
 # Download every Maven dependency and plugin now, so graded runs work offline (-o) and fast.
 # Runs the real test phase once on each project's reference solution.
-RUN for p in dispatch tickets; do \
+RUN for p in dispatch tickets scheduler; do \
       d=$(mktemp -d) && cp -r java-grader/$p/starter/. $d/ && cp -r java-grader/$p/reference/src/. $d/src/ \
       && mkdir -p $d/src/test/java && cp -r java-grader/$p/tests/. $d/src/test/java/ \
       && (cd $d && mvn -B -q test -Dmaven.repo.local=$MAVEN_REPO -Dmaven.test.failure.ignore=true) \

@@ -193,3 +193,107 @@ export const TICKET_TASKS: PaperTask[] = [
     lessons: ["spring-boot-basics", "exam-strategy"],
   },
 ];
+
+const S = "src/main/java/edu/practice/scheduler/";
+export const SCHEDULER_BASE = S;
+
+/**
+ * Multi-Resource Workload Scheduling API — from the uploaded scheduler-practice-solution.zip.
+ * Its question paper was not uploaded, so this text is written from the solution's TASK comments.
+ * Marks: the solution's 18/37/25/41 scaled to 80 for Section A, + 20 for Section B.
+ */
+export const SCHEDULER_TASKS: PaperTask[] = [
+  {
+    id: "task1",
+    title: "Task 1 — Complete BatchWorkload",
+    marks: 12,
+    requirements: [
+      "Fix the constructor so it passes `id, cpuCores, memoryMb, durationTicks, releaseTick` to `super(...)` (they are all 0 right now).",
+      "`urgencyAt(nowTick)` = `100 + 2 × max(0, nowTick − releaseTick)`. A negative `nowTick` throws `IllegalArgumentException`.",
+      "No overflow: do the maths in `long` and cap the answer at `Integer.MAX_VALUE`.",
+      "`latestStartTick()` returns `Integer.MAX_VALUE`: a batch job has no deadline.",
+    ],
+    files: [S + "model/BatchWorkload.java", S + "model/Workload.java"],
+    hints: [
+      "`super(id, cpuCores, memoryMb, durationTicks, releaseTick);`",
+      "`long waited = Math.max(0, (long) nowTick - getReleaseTick());` then `long u = 100 + 2 * waited;`",
+      "`return (int) Math.min(u, Integer.MAX_VALUE);`",
+    ],
+    lessons: ["inheritance-super", "abstract-overriding", "overflow-long"],
+  },
+  {
+    id: "task2",
+    title: "Task 2 — DeadlineWorkload, urgency and ranking",
+    marks: 24,
+    requirements: [
+      "Create `model/DeadlineWorkload.java` extending `Workload` with a `private final int deadlineTick`, a constructor `(long id, int cpuCores, int memoryMb, int durationTicks, int releaseTick, int deadlineTick)` using `super(...)`, and `getDeadlineTick()`.",
+      "`urgencyAt(nowTick)` = `1000 − 5 × slack`, where `slack = max(0, deadlineTick − nowTick − durationTicks)`. Negative `nowTick` → `IllegalArgumentException`. Use `long` and cap at `Integer.MIN_VALUE`.",
+      "`latestStartTick()` = `deadlineTick − durationTicks`.",
+      "Seed jobs 2 `(cpu 4, 6000 MB, duration 2, release 0, deadline 4)` and 4 `(cpu 3, 6000 MB, duration 3, release 1, deadline 6)` in the repository.",
+      "`SchedulerService.urgency(id, nowTick)`: unknown id → `WorkloadNotFoundException`.",
+      "`SchedulerService.ranked(nowTick)`: all workloads by urgency high → low, ties by id low → high. Negative `nowTick` → `IllegalArgumentException`.",
+    ],
+    files: [S + "model/DeadlineWorkload.java", S + "repo/WorkloadRepository.java", S + "service/SchedulerService.java"],
+    hints: [
+      "New class → model → `DeadlineWorkload`.",
+      "`long slack = Math.max(0L, (long) deadlineTick - nowTick - getDurationTicks());`",
+      "`list.sort(Comparator.comparingInt((Workload w) -> w.urgencyAt(nowTick)).reversed().thenComparing(Workload::getId));`",
+      "At nowTick 0 the ranking is 2 (990), 4 (985), 1 (100), 3 (100).",
+    ],
+    lessons: ["inheritance-super", "polymorphism", "comparator-sorting", "exceptions-validation"],
+  },
+  {
+    id: "task3",
+    title: "Task 3 — Preview planner",
+    marks: 17,
+    requirements: [
+      "Validate: `nowTick` 0..1 000 000, `horizon` 1..24, `cpuCapacity` 1..64, `memoryCapacity` 1..1 000 000. Otherwise throw `IllegalArgumentException`.",
+      "Work on a **copy** of the confirmed reservations. `preview` never saves anything.",
+      "For each job in `ranked(nowTick)` order: `earliest = max(nowTick, releaseTick)`, `windowLatest = nowTick + horizon − duration`, `latest = min(windowLatest, latestStartTick())`.",
+      "Reject with `EXCEEDS_CAPACITY` (needs more CPU/memory than the capacity), then `RELEASE_OUTSIDE_WINDOW` (`earliest > windowLatest`), then `DEADLINE` (`earliest > latestStartTick()`).",
+      "Otherwise take the first start in `earliest..latest` where CPU and memory fit on **every** tick of the job (reservations are `[startTick, endTickExclusive)`). Book it, or reject with `NO_SLOT`.",
+      "Return `new SchedulePlan(nowTick, horizon, selected, rejected)`.",
+    ],
+    files: [S + "service/SchedulerService.java", S + "dto/PlanRequest.java", S + "dto/SchedulePlan.java", S + "dto/Reservation.java", S + "dto/Rejection.java"],
+    hints: [
+      "Write two private helpers: `validate(PlanRequest)` and `fits(Workload, start, booked, request)`.",
+      "`fits`: for each tick, add up `cpuCores`/`memoryMb` of every booked reservation with `tick >= startTick && tick < endTickExclusive`.",
+      "Expected for `{nowTick 0, horizon 6, cpu 6, memory 10000}`: 2@0, 4@2, 1@0, 3@3, nothing rejected.",
+    ],
+    lessons: ["greedy-dispatch", "collections-generics", "exceptions-validation"],
+  },
+  {
+    id: "task4",
+    title: "Task 4 — Commit, reservations, endpoints and errors",
+    marks: 27,
+    requirements: [
+      "`commit(CommitRequest)`: blank/null `runKey` → 400. First use of a key builds the plan, books its reservations and stores the request + plan. Identical retry → the stored plan, nothing booked. Same key with different values → `CommitConflictException`.",
+      "`reservations()`: a copy of the confirmed reservations sorted by `startTick`, then `id`.",
+      "Controller: `GET /api/workloads/{id}/urgency?nowTick=` → `{id, nowTick, urgency}`; `GET /ranked?nowTick=`; `POST /preview`; `POST /commit`; `GET /reservations`. No try/catch.",
+      "`ApiExceptionHandler`: `ApiError(code, message)` with 400 `BAD_REQUEST` (IllegalArgumentException, unreadable JSON, missing/mistyped parameter), 404 `NOT_FOUND`, 409 `CONFLICT`.",
+    ],
+    files: [S + "service/SchedulerService.java", S + "controller/SchedulerController.java", S + "error/ApiExceptionHandler.java", S + "dto/CommitRequest.java", S + "dto/ApiError.java"],
+    hints: [
+      "Records have `equals` built in: `commitRequests.get(key).equals(request)`.",
+      "`confirmed.addAll(plan.selected());` only in commit.",
+      "`@ExceptionHandler(WorkloadNotFoundException.class) public ResponseEntity<ApiError> notFound(WorkloadNotFoundException e) { return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiError(\"NOT_FOUND\", e.getMessage())); }`",
+    ],
+    lessons: ["spring-rest-params", "spring-exception-handling", "rest-crud-extras"],
+  },
+  {
+    id: "sectionB",
+    title: "Section B — Functional checks",
+    marks: 20,
+    requirements: [
+      "B1 GET /api/workloads → 200 with workloads 1–4 (3)",
+      "B2 GET /api/workloads/4/urgency?nowTick=0 → 200 `{id 4, nowTick 0, urgency 985}` (3)",
+      "B3 GET /api/workloads/ranked?nowTick=0 → [2, 4, 1, 3] (3)",
+      "B4 POST /preview → correct plan; tight capacity gives the right rejection reasons (3)",
+      "B5 POST /commit → booked, GET /reservations sorted; identical retry changes nothing (4)",
+      "B6 invalid input → 400 ApiError (not 500), nothing booked (4)",
+    ],
+    files: [],
+    hints: ["Section B only runs when the whole application compiles and starts."],
+    lessons: ["spring-boot-basics", "exam-strategy"],
+  },
+];
